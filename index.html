@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1d1a16">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Pianocorder">
+  <title>MIDI → Pianocorder</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon-180.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>MIDI <span class="arrow">→</span> Pianocorder</h1>
+    <p class="sub">Turn a MIDI piano part into a Pianocorder control-signal MP3 for the audio interface kit.</p>
+  </header>
+
+  <main>
+    <section class="card" id="step-file">
+      <h2><span class="num">1</span> Choose a MIDI file</h2>
+      <label class="file-btn">
+        <input type="file" id="file" accept=".mid,.midi,.kar,.rmi,audio/midi,audio/x-midi">
+        <span id="file-label">Select .mid file…</span>
+      </label>
+      <p class="error" id="file-error" hidden></p>
+    </section>
+
+    <section class="card" id="step-parts" hidden>
+      <h2><span class="num">2</span> Pick the piano part</h2>
+      <p class="hint">Pianos are pre-selected. Selected parts are merged onto the Pianocorder's 80 keys.</p>
+      <ul id="parts"></ul>
+    </section>
+
+    <section class="card" id="step-settings" hidden>
+      <h2><span class="num">3</span> Settings</h2>
+
+      <div class="field">
+        <label for="speed">Tempo <output id="speed-out">100%</output></label>
+        <input type="range" id="speed" min="50" max="150" step="1" value="100">
+      </div>
+
+      <div class="field">
+        <label for="soft">Softest notes <output id="soft-out"></output></label>
+        <input type="range" id="soft" min="0" max="31" step="1" value="6">
+      </div>
+      <div class="field">
+        <label for="loud">Loudest notes <output id="loud-out"></output></label>
+        <input type="range" id="loud" min="0" max="31" step="1" value="26">
+      </div>
+
+      <div class="toggles">
+        <label><input type="checkbox" id="sustain" checked> Sustain pedal</label>
+        <label><input type="checkbox" id="softpedal" checked> Soft pedal</label>
+      </div>
+
+      <details>
+        <summary>Advanced</summary>
+        <div class="toggles">
+          <label><input type="checkbox" id="normalize" checked> Stretch this file's velocity range across soft→loud</label>
+          <label><input type="checkbox" id="dac" checked> Compensate for the Pianocorder's expression DAC curve</label>
+        </div>
+        <div class="field">
+          <label for="minlen">Minimum note length <output id="minlen-out"></output></label>
+          <input type="range" id="minlen" min="1" max="6" step="1" value="2">
+        </div>
+        <div class="field">
+          <label for="lead">Lead-in before music <output id="lead-out"></output></label>
+          <input type="range" id="lead" min="1" max="10" step="0.5" value="2">
+        </div>
+        <div class="row">
+          <label>Notes outside C#1–G#7
+            <select id="range">
+              <option value="fold">Move by octaves</option>
+              <option value="drop">Leave out</option>
+            </select>
+          </label>
+          <label>File type
+            <select id="format">
+              <option value="mp3">MP3 (192 kbps)</option>
+              <option value="mp3-320">MP3 (320 kbps)</option>
+              <option value="wav">WAV (lossless, large)</option>
+            </select>
+          </label>
+          <label>Waveform
+            <select id="waveform">
+              <option value="sine">Smooth (recommended)</option>
+              <option value="square">Square</option>
+            </select>
+          </label>
+          <label>Data channel
+            <select id="channel">
+              <option value="right">Right (kit standard)</option>
+              <option value="both">Both</option>
+              <option value="left">Left</option>
+            </select>
+          </label>
+        </div>
+      </details>
+
+      <div class="preview">
+        <canvas id="roll" height="170"></canvas>
+        <p class="stats" id="stats"></p>
+      </div>
+
+      <button class="primary" id="convert">Create Pianocorder MP3</button>
+      <div class="progress" id="progress" hidden><div id="bar"></div></div>
+    </section>
+
+    <section class="card" id="step-result" hidden>
+      <h2><span class="num">4</span> Play it to the piano</h2>
+      <audio id="player" controls preload="auto"></audio>
+      <p class="verify" id="verify"></p>
+      <div class="buttons">
+        <a class="button" id="download" download>Download</a>
+        <button class="button" id="share" hidden>Share / Save…</button>
+      </div>
+      <ul class="tips">
+        <li>Pair the phone with the kit's Bluetooth receiver, then press play here.</li>
+        <li>Set phone volume to about <b>90%</b>. If the piano stutters or the red light flickers, nudge the volume up or down.</li>
+        <li>Turn off EQ, "sound enhancer", spatial audio, and similar effects.</li>
+        <li>The red IDLE light should go out a moment after the screech starts.</li>
+        <li>Don't play these files on other speakers: the data channel sounds like a fax machine.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    Frame format per M. Fontana, <i>Preservation and MIDI Translation of the Pianocorder Music Library</i>.
+    MP3 encoding by <a href="https://github.com/shijinyu/lamejs">lamejs</a> (LGPL).
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
