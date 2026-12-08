@@ -52,6 +52,11 @@
         <input type="range" id="loud" min="0" max="31" step="1" value="26">
       </div>
 
+      <div class="field">
+        <label for="minlen">Minimum note length <output id="minlen-out"></output></label>
+        <input type="range" id="minlen" min="1" max="8" step="1" value="3">
+      </div>
+
       <div class="toggles">
         <label><input type="checkbox" id="sustain" checked> Sustain pedal</label>
         <label><input type="checkbox" id="softpedal" checked> Soft pedal</label>
@@ -63,10 +68,6 @@
           <label><input type="checkbox" id="normalize" checked> Stretch this file's velocity range across soft→loud</label>
           <label><input type="checkbox" id="dac" checked> Compensate for the Pianocorder's expression DAC curve</label>
           <label><input type="checkbox" id="softextra" checked> Hold soft notes one extra frame (they strike slower)</label>
-        </div>
-        <div class="field">
-          <label for="minlen">Minimum note length <output id="minlen-out"></output></label>
-          <input type="range" id="minlen" min="1" max="8" step="1" value="3">
         </div>
         <div class="field">
           <label for="lead">Lead-in before music <output id="lead-out"></output></label>
