@@ -1,5 +1,5 @@
 // Offline cache for the app shell (only active when served over HTTPS).
-const CACHE = 'pianocorder-v1';
+const CACHE = 'pianocorder-v2';
 const FILES = ['./', 'index.html', 'style.css', 'app.js', 'manifest.webmanifest', 'icon.svg', 'icon-180.png',
   'lib/midi.js', 'lib/encoder.js', 'lib/biphase.js', 'lib/audio.js', 'lib/worker.js', 'vendor/lamejs.js'];
 self.addEventListener('install', (e) => e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES))));

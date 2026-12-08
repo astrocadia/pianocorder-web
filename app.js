@@ -81,7 +81,7 @@ for (const [id, fmt] of Object.entries(sliderOutputs)) {
   el.addEventListener('input', () => { show(); scheduleUpdate(); });
   show();
 }
-for (const id of ['sustain', 'softpedal', 'normalize', 'dac', 'range']) $(id).addEventListener('change', update);
+for (const id of ['sustain', 'softpedal', 'normalize', 'dac', 'softextra', 'range']) $(id).addEventListener('change', update);
 $('soft').addEventListener('input', () => { if (+$('soft').value > +$('loud').value) { $('loud').value = $('soft').value; $('loud-out').textContent = sliderOutputs.loud($('loud').value); } });
 $('loud').addEventListener('input', () => { if (+$('loud').value < +$('soft').value) { $('soft').value = $('loud').value; $('soft-out').textContent = sliderOutputs.soft($('soft').value); } });
 
@@ -96,6 +96,7 @@ function options() {
     normalize: $('normalize').checked,
     dacCompensation: $('dac').checked,
     minNoteFrames: Number($('minlen').value),
+    softNoteExtra: $('softextra').checked,
     leadInSeconds: Number($('lead').value),
     outOfRange: $('range').value,
   };
@@ -124,6 +125,7 @@ function update() {
     `<b>${s.notesEncoded}</b> notes`,
     s.folded ? `${s.folded} moved by octave` : '',
     s.dropped ? `${s.dropped} left out` : '',
+    s.lengthened ? `${s.lengthened} short notes lengthened` : '',
     s.syncFixes ? `${s.syncFixes} sync-safe tweak${s.syncFixes > 1 ? 's' : ''}` : '',
   ].filter(Boolean);
   $('stats').innerHTML = bits.join(' · ')

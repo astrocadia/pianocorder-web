@@ -47,7 +47,7 @@ Any static host works too (GitHub Pages, Netlify, …). Over HTTPS you also get 
 - When several notes strike in one frame and half, the loudest one sets the intensity.
   The intensity then holds until the next strike, since strikes take about 2 frames.
 - Re-struck notes get at least one off frame in between. Notes last at least
-  2 frames (57 ms) by default. Pedals need 2 frames up between presses.
+  3 frames (85 ms) by default, plus one more frame for soft notes (level < 12). Pedals need 2 frames up between presses.
 - A 2 s blank lead-in lets the player lock on (it needs 2 valid frames).
 
 ## Tests
